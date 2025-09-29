@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Generatore di forma</title>
+</head>
+<body>
+    <h1>Generatore di forma piramidale</h1>
+    <form action="shape.php" method="get"> <!-- Default GET; sarà modificato dinamicamente -->
+        <label for="n">Inserisci un numero N:</label>
+        <input type="number" id="n" name="n" min="1" required><br><br>
+
+        <p>Seleziona il metodo di invio:</p>
+        <input type="radio" id="get" name="method" value="get" checked>
+        <label for="get">GET</label><br>
+
+        <input type="radio" id="post" name="method" value="post">
+        <label for="post">POST</label><br><br>
+
+        <input type="submit" value="Invia">
+    </form>
+
+    <script>
+        // Cambia dinamicamente il metodo del form (get o post) in base alla selezione
+        const form = document.querySelector("form");
+        const radios = document.querySelectorAll("input[name='method']");
+        
+        radios.forEach(radio => {
+            radio.addEventListener("change", () => {
+                form.method = radio.value;
+            });
+        });
+    </script>
+</body>
+</html>
+
